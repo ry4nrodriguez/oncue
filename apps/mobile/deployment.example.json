@@ -1,0 +1,6 @@
+{
+  "controlPlaneOrigin": "https://oncue.example.com",
+  "clerkPublishableKey": "pk_test_placeholder",
+  "bundleIdentifier": "com.example.oncue",
+  "appleTeamId": "ABCDE12345"
+}

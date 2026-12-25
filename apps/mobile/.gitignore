@@ -1,0 +1,11 @@
+# Expo and native build output, regenerated from app.config.ts and package.json.
+.expo/
+dist/
+web-build/
+ios/
+android/
+expo-env.d.ts
+
+# A deployment's own values (origin, Clerk key, bundle identifier, Apple team).
+# Tracked files describe the local stack only; see deployment.example.json.
+deployment.json

@@ -1,0 +1,24 @@
+{
+  "name": "@oncue/models",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./usage-reader": "./src/usage-reader.ts"
+  },
+  "scripts": {
+    "test": "vitest run --coverage",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@oncue/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "4.1.12",
+    "typescript": "7.0.2",
+    "vitest": "4.1.12"
+  }
+}

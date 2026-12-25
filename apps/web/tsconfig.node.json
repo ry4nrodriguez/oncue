@@ -1,0 +1,30 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "lib": ["ES2023"],
+    "moduleResolution": "Bundler",
+    "types": ["node"],
+    "allowImportingTsExtensions": true
+  },
+  "include": [
+    "vite.config.ts",
+    "vitest.config.ts",
+    "e2e/playwright.config.ts",
+    "e2e/lane-auth.ts",
+    "e2e/app-origin.ts",
+    "e2e/local-d1.ts",
+    "e2e/local-d1.test.ts",
+    "e2e/cascade-delete.ts",
+    "e2e/cascade-delete.test.ts",
+    "e2e/same-checkout.ts",
+    "e2e/app-origin.test.ts",
+    "e2e/dev-chromium.ts",
+    "e2e/dev-chromium.test.ts",
+    "vite-plugins/**/*.ts",
+    "worker/auth/clerk.ts",
+    "worker/auth/client-shape.ts",
+    "worker/auth/same-origin.ts"
+  ]
+}

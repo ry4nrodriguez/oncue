@@ -1,0 +1,118 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request or branch replaces a run in progress.
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+# Two jobs side by side: the checks take about half an hour on a hosted runner
+# and the end-to-end suite longer, so one after the other would pass an hour.
+# Each has its own bound, so a hung dev server does not hold a runner for
+# GitHub's default six hours.
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # The Playwright image, the same as the end-to-end job's. `--init` puts a
+    # process that reaps orphans at pid 1; the default, `tail -f /dev/null`,
+    # never reaps one, so a dead check's group can linger.
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+      options: --init
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Enable corepack
+        run: corepack enable
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # `pnpm check` runs the controller's pytest suite, which fails rather than
+      # skips without `uv`, and the Playwright image has none. Pinned to the
+      # version a developer machine resolves.
+      - name: Install uv
+        run: |
+          curl -LsSf https://astral.sh/uv/0.9.26/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      # `--keep-going` runs every step and every package's tests past a
+      # failure, so one run lists every failure on Linux. The job still ends
+      # failed.
+      - name: Run checks
+        run: pnpm check --keep-going
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    # The Playwright image, so the end-to-end suite runs with the browsers and
+    # fonts Playwright expects; `--init` as above, for the sandboxes' processes.
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+      options: --init
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Enable corepack
+        run: corepack enable
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The controller double spawns `services/bridge/dist/bridge.mjs`, which
+      # `pnpm check` builds in the other job.
+      - name: Build the bridge bundle
+        run: pnpm --filter @oncue/bridge build
+
+      # The broker tests present a real Clerk session to the real Worker, so
+      # this writes a signing key pair to the gitignored `.dev.vars` before the
+      # dev server starts. Without it they fail rather than skip, on purpose.
+      - name: Provision the local key pair the broker tests sign with
+        run: node apps/web/e2e/setup-local-auth.mjs
+
+      # The walkthrough test's controller double runs the real bridge, which
+      # runs a real OpenCode as the same user via `local-supervisor.ts` (the
+      # Unix-user boundary exists only in the Modal image). Pinned to
+      # `OPENCODE_VERSION` in `services/bridge/src/opencode.ts`.
+      # `ONCUE_OPENCODE_BIN` follows this container's actual `$HOME`.
+      - name: Install OpenCode
+        run: |
+          curl -fsSL https://opencode.ai/install | VERSION=1.19.4 bash
+          "$HOME/.opencode/bin/opencode" --version
+          echo "ONCUE_OPENCODE_BIN=$HOME/.opencode/bin/opencode" >> "$GITHUB_ENV"
+
+      # `--keep-going` runs every project past a failing one instead of
+      # skipping the rest of the chain. Its own bound, below the job's, so the
+      # output below is still kept.
+      - name: Run end-to-end tests
+        timeout-minutes: 65
+        run: pnpm test:e2e --keep-going
+
+      # Screenshots and error context for whatever failed, so a failure on
+      # Linux can be read without reproducing it.
+      - name: Keep the failed tests' output
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: e2e-test-results
+          path: apps/web/test-results/
+          retention-days: 7
+          if-no-files-found: ignore

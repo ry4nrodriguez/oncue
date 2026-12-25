@@ -1,0 +1,33 @@
+{
+  "name": "@oncue/bridge",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --coverage",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p annotate/tsconfig.json",
+    "build": "tsx build.ts",
+    "bench": "tsx scripts/bench-normalize.ts"
+  },
+  "dependencies": {
+    "@oncue/models": "workspace:*",
+    "@oncue/protocol": "workspace:*",
+    "ws": "8.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.18.1",
+    "@vitest/coverage-v8": "4.1.12",
+    "esbuild": "0.28.2",
+    "jsdom": "29.1.1",
+    "playwright-core": "1.65.0",
+    "tsx": "4.23.13",
+    "typescript": "7.0.2",
+    "vitest": "4.1.12"
+  }
+}

@@ -1,0 +1,6 @@
+# OnCue's own pages may be framed by nothing, its preview's code included
+# (record 09, "Previews"). Workers static assets apply this to every page they
+# serve; the Worker's API answers are not pages.
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY

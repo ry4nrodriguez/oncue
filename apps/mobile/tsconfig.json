@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "allowImportingTsExtensions": true,
+    "types": []
+  },
+  "include": ["app", "src", "config"],
+  "exclude": ["**/*.test.ts", "**/*.test.tsx", "**/*.test-helper.ts"]
+}

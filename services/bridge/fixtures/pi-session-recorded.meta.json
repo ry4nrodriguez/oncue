@@ -1,0 +1,422 @@
+{
+  "recordedAt": "2026-10-25T00:00:00Z",
+  "piVersion": "1.4.0",
+  "model": "scripted (scripts/messages-stub.ts); not a real model",
+  "agentDirAfter": ["auth.json", "models-store.json"],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/v1/messages",
+      "status": 200,
+      "scripted": true,
+      "headerNames": [
+        "accept",
+        "accept-encoding",
+        "accept-language",
+        "anthropic-dangerous-direct-browser-access",
+        "anthropic-version",
+        "connection",
+        "content-length",
+        "content-type",
+        "host",
+        "sec-fetch-mode",
+        "user-agent",
+        "x-api-key",
+        "x-stainless-arch",
+        "x-stainless-lang",
+        "x-stainless-os",
+        "x-stainless-package-version",
+        "x-stainless-retry-count",
+        "x-stainless-runtime",
+        "x-stainless-runtime-version",
+        "x-stainless-timeout"
+      ],
+      "model": "claude-sonnet-4-5-20250929",
+      "bodyKeys": [
+        "max_tokens",
+        "messages",
+        "model",
+        "output_config",
+        "stream",
+        "system",
+        "thinking",
+        "tools"
+      ],
+      "outputConfig": {
+        "effort": "low"
+      },
+      "thinking": {
+        "type": "adaptive",
+        "display": "summarized"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/messages",
+      "status": 200,
+      "scripted": true,
+      "headerNames": [
+        "accept",
+        "accept-encoding",
+        "accept-language",
+        "anthropic-dangerous-direct-browser-access",
+        "anthropic-version",
+        "connection",
+        "content-length",
+        "content-type",
+        "host",
+        "sec-fetch-mode",
+        "user-agent",
+        "x-api-key",
+        "x-stainless-arch",
+        "x-stainless-lang",
+        "x-stainless-os",
+        "x-stainless-package-version",
+        "x-stainless-retry-count",
+        "x-stainless-runtime",
+        "x-stainless-runtime-version",
+        "x-stainless-timeout"
+      ],
+      "model": "claude-sonnet-4-5-20250929",
+      "bodyKeys": [
+        "max_tokens",
+        "messages",
+        "model",
+        "output_config",
+        "stream",
+        "system",
+        "thinking",
+        "tools"
+      ],
+      "outputConfig": {
+        "effort": "high"
+      },
+      "thinking": {
+        "type": "adaptive",
+        "display": "summarized"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/messages",
+      "status": 200,
+      "scripted": true,
+      "headerNames": [
+        "accept",
+        "accept-encoding",
+        "accept-language",
+        "anthropic-dangerous-direct-browser-access",
+        "anthropic-version",
+        "connection",
+        "content-length",
+        "content-type",
+        "host",
+        "sec-fetch-mode",
+        "user-agent",
+        "x-api-key",
+        "x-stainless-arch",
+        "x-stainless-lang",
+        "x-stainless-os",
+        "x-stainless-package-version",
+        "x-stainless-retry-count",
+        "x-stainless-runtime",
+        "x-stainless-runtime-version",
+        "x-stainless-timeout"
+      ],
+      "model": "claude-sonnet-4-5-20250929",
+      "bodyKeys": [
+        "max_tokens",
+        "messages",
+        "model",
+        "output_config",
+        "stream",
+        "system",
+        "thinking",
+        "tools"
+      ],
+      "outputConfig": {
+        "effort": "high"
+      },
+      "thinking": {
+        "type": "adaptive",
+        "display": "summarized"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/messages",
+      "status": 200,
+      "scripted": true,
+      "headerNames": [
+        "accept",
+        "accept-encoding",
+        "accept-language",
+        "anthropic-dangerous-direct-browser-access",
+        "anthropic-version",
+        "connection",
+        "content-length",
+        "content-type",
+        "host",
+        "sec-fetch-mode",
+        "user-agent",
+        "x-api-key",
+        "x-stainless-arch",
+        "x-stainless-lang",
+        "x-stainless-os",
+        "x-stainless-package-version",
+        "x-stainless-retry-count",
+        "x-stainless-runtime",
+        "x-stainless-runtime-version",
+        "x-stainless-timeout"
+      ],
+      "model": "claude-sonnet-4-5-20250929",
+      "bodyKeys": [
+        "max_tokens",
+        "messages",
+        "model",
+        "output_config",
+        "stream",
+        "system",
+        "thinking",
+        "tools"
+      ],
+      "outputConfig": {
+        "effort": "low"
+      },
+      "thinking": {
+        "type": "adaptive",
+        "display": "summarized"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/messages",
+      "status": 200,
+      "scripted": true,
+      "headerNames": [
+        "accept",
+        "accept-encoding",
+        "accept-language",
+        "anthropic-dangerous-direct-browser-access",
+        "anthropic-version",
+        "connection",
+        "content-length",
+        "content-type",
+        "host",
+        "sec-fetch-mode",
+        "user-agent",
+        "x-api-key",
+        "x-stainless-arch",
+        "x-stainless-lang",
+        "x-stainless-os",
+        "x-stainless-package-version",
+        "x-stainless-retry-count",
+        "x-stainless-runtime",
+        "x-stainless-runtime-version",
+        "x-stainless-timeout"
+      ],
+      "model": "claude-sonnet-4-5-20250929",
+      "bodyKeys": [
+        "max_tokens",
+        "messages",
+        "model",
+        "output_config",
+        "stream",
+        "system",
+        "thinking",
+        "tools"
+      ],
+      "outputConfig": {
+        "effort": "low"
+      },
+      "thinking": {
+        "type": "adaptive",
+        "display": "summarized"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/messages",
+      "status": 200,
+      "scripted": true,
+      "headerNames": [
+        "accept",
+        "accept-encoding",
+        "accept-language",
+        "anthropic-dangerous-direct-browser-access",
+        "anthropic-version",
+        "connection",
+        "content-length",
+        "content-type",
+        "host",
+        "sec-fetch-mode",
+        "user-agent",
+        "x-api-key",
+        "x-stainless-arch",
+        "x-stainless-lang",
+        "x-stainless-os",
+        "x-stainless-package-version",
+        "x-stainless-retry-count",
+        "x-stainless-runtime",
+        "x-stainless-runtime-version",
+        "x-stainless-timeout"
+      ],
+      "model": "claude-sonnet-4-5-20250929",
+      "bodyKeys": [
+        "max_tokens",
+        "messages",
+        "model",
+        "output_config",
+        "stream",
+        "system",
+        "thinking",
+        "tools"
+      ],
+      "outputConfig": {
+        "effort": "low"
+      },
+      "thinking": {
+        "type": "adaptive",
+        "display": "summarized"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/messages",
+      "status": 200,
+      "scripted": true,
+      "headerNames": [
+        "accept",
+        "accept-encoding",
+        "accept-language",
+        "anthropic-dangerous-direct-browser-access",
+        "anthropic-version",
+        "connection",
+        "content-length",
+        "content-type",
+        "host",
+        "sec-fetch-mode",
+        "user-agent",
+        "x-api-key",
+        "x-stainless-arch",
+        "x-stainless-lang",
+        "x-stainless-os",
+        "x-stainless-package-version",
+        "x-stainless-retry-count",
+        "x-stainless-runtime",
+        "x-stainless-runtime-version",
+        "x-stainless-timeout"
+      ],
+      "model": "claude-sonnet-4-5-20250929",
+      "bodyKeys": [
+        "max_tokens",
+        "messages",
+        "model",
+        "output_config",
+        "stream",
+        "system",
+        "thinking",
+        "tools"
+      ],
+      "outputConfig": {
+        "effort": "low"
+      },
+      "thinking": {
+        "type": "adaptive",
+        "display": "summarized"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/messages",
+      "status": 200,
+      "scripted": true,
+      "headerNames": [
+        "accept",
+        "accept-encoding",
+        "accept-language",
+        "anthropic-dangerous-direct-browser-access",
+        "anthropic-version",
+        "connection",
+        "content-length",
+        "content-type",
+        "host",
+        "sec-fetch-mode",
+        "user-agent",
+        "x-api-key",
+        "x-stainless-arch",
+        "x-stainless-lang",
+        "x-stainless-os",
+        "x-stainless-package-version",
+        "x-stainless-retry-count",
+        "x-stainless-runtime",
+        "x-stainless-runtime-version",
+        "x-stainless-timeout"
+      ],
+      "model": "claude-sonnet-4-5-20250929",
+      "bodyKeys": [
+        "max_tokens",
+        "messages",
+        "model",
+        "output_config",
+        "stream",
+        "system",
+        "thinking",
+        "tools"
+      ],
+      "outputConfig": {
+        "effort": "low"
+      },
+      "thinking": {
+        "type": "adaptive",
+        "display": "summarized"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/messages",
+      "status": 200,
+      "scripted": true,
+      "headerNames": [
+        "accept",
+        "accept-encoding",
+        "accept-language",
+        "anthropic-dangerous-direct-browser-access",
+        "anthropic-version",
+        "connection",
+        "content-length",
+        "content-type",
+        "host",
+        "sec-fetch-mode",
+        "user-agent",
+        "x-api-key",
+        "x-stainless-arch",
+        "x-stainless-lang",
+        "x-stainless-os",
+        "x-stainless-package-version",
+        "x-stainless-retry-count",
+        "x-stainless-runtime",
+        "x-stainless-runtime-version",
+        "x-stainless-timeout"
+      ],
+      "model": "claude-sonnet-4-5-20250929",
+      "bodyKeys": [
+        "max_tokens",
+        "messages",
+        "model",
+        "output_config",
+        "stream",
+        "system",
+        "thinking",
+        "tools"
+      ],
+      "outputConfig": {
+        "effort": "low"
+      },
+      "thinking": {
+        "type": "adaptive",
+        "display": "summarized"
+      }
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+/*
+ * How Markdown from an agent reads (record 13, "Answers"): the timeline's
+ * answers, the side chat's, and a subagent's summary all draw through
+ * `MessageResponse`, which puts `.answer` on the renderer's root.
+ *
+ * The renderer (Streamdown) carries utility classes of its own. These rules
+ * sit outside every cascade layer, so they win over those utilities wherever
+ * both name a property, and the look of an answer is decided here alone.
+ * Sizes are in `em`, so an answer follows the size of the text around it.
+ */
+
+.answer {
+  /* The space between two blocks, and the tighter one inside a list or quote. */
+  --answer-gap: 0.85em;
+  --answer-gap-tight: 0.4em;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+/* The renderer's and the browser's own block margins go; "Flow", at the end, sets the space. */
+.answer
+:where(
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  ul,
+  ol,
+  li,
+  blockquote,
+  hr,
+  pre,
+  table,
+  [data-streamdown="table-wrapper"],
+  [data-streamdown="code-block"]
+) {
+  margin-block: 0;
+}
+
+/* Headings step down gently: an answer is a message, not a document. */
+.answer :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.answer h1 {
+  font-size: 1.35em;
+  letter-spacing: -0.01em;
+}
+.answer h2 {
+  font-size: 1.2em;
+  letter-spacing: -0.005em;
+}
+.answer h3 {
+  font-size: 1.0667em;
+}
+.answer :is(h4, h5, h6) {
+  font-size: 1em;
+}
+.answer [data-streamdown="strong"],
+.answer :is(strong, b) {
+  font-weight: 600;
+}
+
+/* Lists: markers hang in the margin and are quieter than the words. */
+.answer :is(ul, ol) {
+  padding-inline-start: 1.5em;
+  list-style-position: outside;
+}
+.answer ul {
+  list-style-type: disc;
+}
+.answer ul ul {
+  list-style-type: circle;
+}
+.answer ol {
+  list-style-type: decimal;
+}
+.answer li {
+  padding: 0;
+  padding-inline-start: 0.2em;
+}
+.answer li::marker {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+/* A paragraph in an item is a paragraph. */
+.answer li > p {
+  display: block;
+}
+/* A task item's checkbox stands in for its marker. */
+.answer li:has(> input[type="checkbox"]) {
+  list-style: none;
+  margin-inline-start: -1.5em;
+}
+.answer li > input[type="checkbox"] {
+  margin-inline-end: 0.5em;
+  vertical-align: -0.1em;
+  accent-color: var(--text);
+}
+
+/*
+ * A name from the code (a file, a command, an identifier) is a chip: its own
+ * face on a faint ground, so it reads as a thing and not as emphasis.
+ */
+.answer [data-streamdown="inline-code"] {
+  padding: 0.12em 0.38em;
+  border-radius: 0.4em;
+  background-color: var(--code);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  /* A chip that wraps keeps its ends rounded on both lines. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.answer
+  :is(h1, h2, h3, h4, h5, h6, [data-streamdown="strong"], strong, b)
+  [data-streamdown="inline-code"] {
+  font-weight: 500;
+}
+
+/*
+ * A link is the one coloured thing in an answer, so a pull request or a page
+ * is told from a name at a glance. The renderer draws it as a button while it
+ * asks before leaving the app, and as an anchor otherwise.
+ */
+.answer [data-streamdown="link"] {
+  color: var(--link);
+  font-weight: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  transition: text-decoration-color 120ms;
+}
+.answer [data-streamdown="link"]:hover {
+  text-decoration-color: currentColor;
+}
+.answer [data-streamdown="link"]:focus-visible {
+  border-radius: 0.2em;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.answer [data-streamdown="link"] [data-streamdown="inline-code"] {
+  color: inherit;
+}
+
+/* The dialog a link asks through before it leaves the app: hairlines, like every other. */
+[data-streamdown="link-safety-modal"] :is(div, button) {
+  border-color: var(--border);
+}
+
+.answer [data-streamdown="blockquote"] {
+  padding-inline-start: 1em;
+  border-inline-start: 2px solid var(--border);
+  color: var(--muted);
+  font-style: normal;
+}
+
+.answer [data-streamdown="horizontal-rule"] {
+  border: 0;
+  border-block-start: 1px solid var(--border);
+}
+
+/*
+ * A table reads as text, not a widget: no box and no toolbar, a quiet header,
+ * and a hairline under each row. It scrolls sideways before it squeezes.
+ */
+.answer [data-streamdown="table-wrapper"] {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.answer [data-streamdown="table-wrapper"] > div {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow-x: auto;
+}
+.answer [data-streamdown="table"] {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9334em;
+}
+.answer
+  :is(
+    [data-streamdown="table-header"],
+    [data-streamdown="table-body"],
+    [data-streamdown="table-row"]
+  ) {
+  border: 0;
+  background: transparent;
+}
+.answer :is([data-streamdown="table-header-cell"], [data-streamdown="table-cell"]) {
+  padding: 0.55em 1.25em 0.55em 0;
+  border-block-end: 1px solid var(--border-soft);
+  font-size: inherit;
+  text-align: start;
+  vertical-align: top;
+}
+.answer :is([data-streamdown="table-header-cell"], [data-streamdown="table-cell"]):last-child {
+  padding-inline-end: 0;
+}
+.answer [data-streamdown="table-header-cell"] {
+  border-block-end-color: var(--border);
+  color: var(--muted);
+  font-size: 0.93em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/*
+ * A fence is one quiet box: the language and Copy on a strip, the code under
+ * it. The strip is drawn by the header; the actions float over its right end.
+ */
+.answer [data-streamdown="code-block"] {
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  /* The page's own ground: the code's colours are measured against it. */
+  background-color: var(--canvas);
+}
+.answer [data-streamdown="code-block-header"] {
+  height: 2.25rem;
+  padding-inline: 0.875rem;
+  border-block-end: 1px solid var(--border-soft);
+  /* Inside the box's own corners, which nothing clips. */
+  border-radius: calc(0.6rem - 1px) calc(0.6rem - 1px) 0 0;
+  background-color: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+}
+.answer [data-streamdown="code-block-header"] > span {
+  margin: 0;
+}
+.answer [data-streamdown="code-block-header"] + div {
+  height: 2.25rem;
+  margin-block-start: -2.25rem;
+  padding-inline-end: 0.375rem;
+}
+.answer [data-streamdown="code-block-actions"] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+.answer [data-streamdown="code-block-actions"] button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.4rem;
+  color: var(--muted);
+}
+.answer [data-streamdown="code-block-actions"] button:hover {
+  background-color: var(--hover);
+  color: var(--text);
+}
+.answer [data-streamdown="code-block-body"] {
+  padding: 0.75rem 0.875rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.answer [data-streamdown="code-block-body"] :is(pre, code) {
+  font-family: var(--font-mono);
+}
+
+/*
+ * Flow. The space between blocks is set here and nowhere else, after every
+ * rule above, so nothing stacks or collapses: one gap between blocks, a
+ * tighter one inside a list item or a quote, more above a heading than below
+ * it (a heading belongs to what follows), and room around a rule.
+ */
+.answer > * + * {
+  margin-block-start: var(--answer-gap);
+}
+.answer li + li,
+.answer li > * + *,
+.answer [data-streamdown="blockquote"] > * + * {
+  margin-block-start: var(--answer-gap-tight);
+}
+.answer > * + :is(h1, h2) {
+  margin-block-start: 1.7em;
+}
+.answer > * + :is(h3, h4, h5, h6) {
+  margin-block-start: 1.45em;
+}
+.answer > :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-block-start: 0.5em;
+}
+.answer > * + [data-streamdown="horizontal-rule"],
+.answer > [data-streamdown="horizontal-rule"] + * {
+  margin-block-start: 1.5em;
+}
